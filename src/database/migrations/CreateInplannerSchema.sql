@@ -161,3 +161,9 @@ create table inplanner.template_items
 
 create index idx_template_items_template on inplanner.template_items (template_id);
 create index idx_template_items_parent   on inplanner.template_items (parent_item_id);
+
+-- ============================================================
+-- ML foundation
+-- Para las tablas de modelos, predicciones y snapshots, ejecutar
+-- después: src/database/migrations/AddMlFoundation.sql
+-- ============================================================

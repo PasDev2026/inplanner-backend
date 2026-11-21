@@ -18,9 +18,11 @@ import { UploadsModule } from './app/uploads/uploads.module';
 import { LinksModule } from './app/links/links.module';
 import { AuthModule } from './app/auth/auth.module';
 import { SocketModule } from './modules/socket/socket.module';
+import { EventsModule } from './modules/events/events.module';
 import { DashboardModule } from './app/dashboard/dashboard.module';
 import { ReportsModule } from './app/reports/reports.module';
 import { McpModule } from './app/mcp/mcp.module';
+import { DocumentsModule } from './app/documents/documents.module';
 import { AuthGuard } from './common/guards/auth.guard';
 import { RolesGuard } from './common/guards/roles.guard';
 import { UserEntity } from './app/users/entities/user.entity';
@@ -68,9 +70,11 @@ import { RequestLoggerMiddleware } from './common/middleware/request-logger.midd
     LinksModule,
     AuthModule,
     SocketModule,
+    EventsModule,
     DashboardModule,
     ReportsModule,
     McpModule,
+    DocumentsModule,
   ],
   providers: [
     {
