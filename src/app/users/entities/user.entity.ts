@@ -9,6 +9,7 @@ import {
   UpdateDateColumn,
 } from 'typeorm';
 import { AreaEntity } from '../../areas/entities/area.entity';
+import { MobilityCompanyEntity } from '../../mobility/entities/mobility-company.entity';
 
 @Entity('users')
 export class UserEntity {
@@ -43,6 +44,14 @@ export class UserEntity {
   sede_id: string | null;
 
   @Expose({ groups: ['user-detail'] })
+  @Column({ type: 'uuid', nullable: true })
+  jefe_id: string | null;
+
+  @Expose({ groups: ['user-detail'] })
+  @Column({ type: 'uuid', nullable: true })
+  company_id: string | null;
+
+  @Expose({ groups: ['user-detail'] })
   @Column({ default: true })
   estado: boolean;
 
@@ -58,4 +67,14 @@ export class UserEntity {
   @ManyToOne(() => AreaEntity)
   @JoinColumn({ name: 'area_id' })
   area: AreaEntity;
+
+  @Expose({ groups: ['user-detail'] })
+  @ManyToOne(() => UserEntity, { nullable: true })
+  @JoinColumn({ name: 'jefe_id' })
+  jefe: UserEntity | null;
+
+  @Expose({ groups: ['user-detail'] })
+  @ManyToOne(() => MobilityCompanyEntity, { nullable: true })
+  @JoinColumn({ name: 'company_id' })
+  company: MobilityCompanyEntity | null;
 }

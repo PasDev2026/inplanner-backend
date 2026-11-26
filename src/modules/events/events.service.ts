@@ -3,6 +3,8 @@ import { SocketService } from '../socket/socket.service';
 import {
   SOCKET_EVENTS,
   type DocumentsAccessLevel,
+  type MobilityCatalogsChangedData,
+  type MobilityRequestChangedData,
   type SocketEventPayload,
 } from './events.constants';
 
@@ -30,6 +32,24 @@ export class EventsService {
       type: SOCKET_EVENTS.DOCUMENTS_ACCESS_CHANGED,
       message: 'Acceso a Documentos actualizado',
       data: { permission },
+      timestamp: new Date().toISOString(),
+    });
+  }
+
+  emitMobilityRequestChanged(data: MobilityRequestChangedData): void {
+    this.emitToAll(SOCKET_EVENTS.MOBILITY_REQUEST_CHANGED, {
+      type: SOCKET_EVENTS.MOBILITY_REQUEST_CHANGED,
+      message: 'Solicitud de movilidad actualizada',
+      data,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
+  emitMobilityCatalogsChanged(data: MobilityCatalogsChangedData): void {
+    this.emitToAll(SOCKET_EVENTS.MOBILITY_CATALOGS_CHANGED, {
+      type: SOCKET_EVENTS.MOBILITY_CATALOGS_CHANGED,
+      message: 'Catálogos de movilidad actualizados',
+      data,
       timestamp: new Date().toISOString(),
     });
   }

@@ -23,6 +23,7 @@ import { DashboardModule } from './app/dashboard/dashboard.module';
 import { ReportsModule } from './app/reports/reports.module';
 import { McpModule } from './app/mcp/mcp.module';
 import { DocumentsModule } from './app/documents/documents.module';
+import { MobilityModule } from './app/mobility/mobility.module';
 import { AuthGuard } from './common/guards/auth.guard';
 import { RolesGuard } from './common/guards/roles.guard';
 import { UserEntity } from './app/users/entities/user.entity';
@@ -75,6 +76,7 @@ import { RequestLoggerMiddleware } from './common/middleware/request-logger.midd
     ReportsModule,
     McpModule,
     DocumentsModule,
+    MobilityModule,
   ],
   providers: [
     {
