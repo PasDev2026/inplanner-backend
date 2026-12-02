@@ -13,6 +13,7 @@ import { Request } from 'express';
 import { IS_PUBLIC_KEY } from '../decorators/public.decorator';
 import { UserEntity } from '../../app/users/entities/user.entity';
 import type { JwtPayload } from '../../app/auth/interfaces/auth-types';
+import { verificarTokenCentralizado } from '../helpers/verificar-token-centralizado';
 
 @Injectable()
 export class AuthGuard implements CanActivate {
@@ -39,9 +40,10 @@ export class AuthGuard implements CanActivate {
 
     let payload: JwtPayload;
     try {
-      payload = await this.jwtService.verifyAsync<JwtPayload>(token, {
-        algorithms: ['RS256'],
-      });
+      payload = await verificarTokenCentralizado<JwtPayload>(
+        this.jwtService,
+        token,
+      );
 
       // ponytail: centralizado emite tokens PACIENTE tras el refresh; se
       // aceptan para no romper la sesión del personal, y la sede se rellena

@@ -12,6 +12,7 @@ import { JwtService } from '@nestjs/jwt';
 import { Server, Socket } from 'socket.io';
 import * as process from 'node:process';
 import type { JwtPayload } from '../../app/auth/interfaces/auth-types';
+import { verificarTokenCentralizado } from '../../common/helpers/verificar-token-centralizado';
 import { SocketService } from './socket.service';
 import { AuthService } from '../../app/auth/auth.service';
 
@@ -69,7 +70,10 @@ export class SocketGateway
         return;
       }
 
-      const payload = await this.jwtService.verifyAsync<JwtPayload>(token);
+      const payload = await verificarTokenCentralizado<JwtPayload>(
+        this.jwtService,
+        token,
+      );
 
       this.socketService.addConnection(client.id, payload.sub);
       void client.join(`user_${payload.sub}`);

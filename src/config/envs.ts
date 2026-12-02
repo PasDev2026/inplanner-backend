@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import 'dotenv/config';
-import { readFileSync } from 'fs';
+import { existsSync, readFileSync } from 'fs';
 import { join } from 'path';
 
 const envSchema = z
@@ -65,3 +65,19 @@ export const envs = {
 
 const keyPath = join(__dirname, '../../keys/jwt-public.key');
 export const jwtPublicKey: string = readFileSync(keyPath, 'utf8');
+
+/**
+ * Rotación de la clave del Centralizado sin cortes. Si existe
+ * `keys/jwt-public-next.key` (la pública NUEVA), los tokens se aceptan
+ * firmados con cualquiera de las dos. Así InPlanner se despliega antes de que
+ * el Centralizado cambie de clave, sin coordinar al segundo con Render.
+ * Terminada la rotación: la nueva pasa a `jwt-public.key` y se borra la `-next`.
+ */
+const nextKeyPath = join(__dirname, '../../keys/jwt-public-next.key');
+const jwtPublicKeyNext: string | null = existsSync(nextKeyPath)
+  ? readFileSync(nextKeyPath, 'utf8')
+  : null;
+
+export const jwtPublicKeys: readonly string[] = jwtPublicKeyNext
+  ? [jwtPublicKey, jwtPublicKeyNext]
+  : [jwtPublicKey];
